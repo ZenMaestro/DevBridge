@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "DevBridge",
+    "slug": "devbridge",
+    "scheme": "devbridge",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.devbridge.app"
+    },
+    "splash": {
+      "backgroundColor": "#0f0820"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}

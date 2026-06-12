@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+# Gradle wrapper bootstrap (Unix) — downloads Gradle 8.6 if missing
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+GRADLE_VERSION=8.6
+GRADLE_PARENT="$SCRIPT_DIR/.gradle/gradle-$GRADLE_VERSION"
+ZIP_PATH="$SCRIPT_DIR/.gradle/gradle-$GRADLE_VERSION-bin.zip"
+
+if [ ! -x "$GRADLE_PARENT/bin/gradle" ]; then
+  echo "Gradle $GRADLE_VERSION not found. Downloading..."
+  mkdir -p "$SCRIPT_DIR/.gradle"
+  curl -L -o "$ZIP_PATH" "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+  if [ $? -ne 0 ]; then
+    echo "Failed to download Gradle distribution. Ensure Internet access."
+    exit 1
+  fi
+  unzip -o "$ZIP_PATH" -d "$SCRIPT_DIR/.gradle"
+fi
+
+"$GRADLE_PARENT/bin/gradle" "$@"
